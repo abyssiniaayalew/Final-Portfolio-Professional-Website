@@ -2,50 +2,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Technical Writing Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abyssinia Ayalew | Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #14263d;
+      --gold: #f3cd7a;
+      --cream: #faf7f0;
+      --text: #233248;
+      --border: #d7dce2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-padding-top: 6rem; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: white;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .25rem 1.4rem;
+      padding: .75rem 1rem;
+      background: var(--navy);
+    }
+
+    nav a {
+      color: white;
+      padding: .25rem;
+      text-decoration: none;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #b56a14;
+      outline-offset: 4px;
+    }
+
+    .hero {
+      min-height: 65vh;
+      display: grid;
+      place-items: center;
+      padding: 4rem 1.25rem;
+      color: white;
+      text-align: center;
+      background:
+        linear-gradient(rgba(20, 38, 61, .70), rgba(20, 38, 61, .82)),
+        url("https://pitt-fuego.github.io/single-page-navigation/image.jpg")
+        center / cover;
+      background-color: var(--navy);
+    }
+
+    h1, h2, h3 { line-height: 1.15; }
+
+    h1, h2 { font-family: Georgia, serif; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.75rem, 8vw, 6rem);
+    }
+
+    .hero p {
+      margin: 1rem 0 0;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    section { padding: 4rem 1.25rem; }
+
+    .section-content {
+      max-width: 65rem;
+      margin: 0 auto;
+    }
+
+    .section-content > p { max-width: 65ch; }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .tinted { background: var(--cream); }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      background: white;
+    }
+
+    .project h3 { margin: 0 0 .5rem; }
+
+    .project p { margin: 0 0 1.25rem; }
+
+    .button {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border: 0;
+      border-radius: .25rem;
+      background: var(--navy);
+      color: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { background: #254465; }
+
+    .project .button { margin-top: auto; }
+
+    form {
+      display: grid;
+      gap: .5rem;
+      max-width: 36rem;
+    }
+
+    label { font-weight: 600; }
+
+    input, textarea {
+      width: 100%;
+      padding: .7rem;
+      margin-bottom: .6rem;
+      border: 1px solid #667589;
+      border-radius: .25rem;
+      color: inherit;
+      font: inherit;
+    }
+
+    textarea { resize: vertical; }
+
+    form button { justify-self: start; }
+
+    footer {
+      padding: 1.25rem;
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    footer a { color: var(--gold); }
+  </style>
 </head>
+
 <body>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#interests">Interests</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    <header>
-        <h1>My Technical Writing Portfolio</h1>
-        <p>A collection of my academic and professional work.</p>
-    </header>
+  <header class="hero" id="home">
+    <div>
+      <h1>Abyssinia Ayalew</h1>
+      <p>Technical Communication Portfolio</p>
+    </div>
+  </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About Me</a>
-        <a href="#projects">Projects</a>
-        <a href="#reflection">Reflection</a>
-    </nav>
+  <main>
+    <section id="about">
+      <div class="section-content">
+        <h2>About Me</h2>
+        <p>
+          I’m a senior at the University of Pittsburgh double majoring in
+          Philosophy and Political Science on the pre-law track. I’m interested
+          in how law and public policy shape people’s everyday lives, and how
+          clear writing can make both easier to understand.
+        </p>
+      </div>
+    </section>
 
-    <main>
-        <section id="home">
-            <h2>Welcome to My Portfolio</h2>
-            <p>This website showcases my work and development as a technical writer.</p>
-        </section>
+    <section class="tinted" id="interests">
+      <div class="section-content">
+        <h2>Interests</h2>
+        <p>
+          I’m interested in legal advocacy, civic engagement, and sports and
+          entertainment law. Through Project 26, I’ve helped students register
+          to vote. That work has shaped how I think about writing for people
+          who need clear information they can act on.
+        </p>
+      </div>
+    </section>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <p>Introduce yourself and share your academic background here.</p>
-        </section>
+    <section id="portfolio">
+      <div class="section-content">
+        <h2>Portfolio</h2>
 
-        <section id="projects">
-            <h2>My Projects</h2>
-            <p>Explore some of my major assignments from this semester.</p>
-        </section>
+        <div class="projects">
+          <article class="project">
+            <h3>Proposal</h3>
+            <p>A written proposal developed for Technical Communication.</p>
+            <a class="button" href="https://docs.google.com/document/d/1spJ_2wFyCYfUah8SNUv6mjFO_PAJRAGvvC5ld8tGpbo/edit">Read the proposal</a>
+          </article>
 
-        <section id="reflection">
-            <h2>Course Reflection</h2>
-            <p>Discuss what you learned throughout this course.</p>
-        </section>
-    </main>
+          <article class="project">
+            <h3>Safety Document</h3>
+            <p>A document designed to help readers find and follow safety instructions.</p>
+            <a class="button" href="https://drive.google.com/file/d/1aqeLR1m4vf8AFe1rdLUCzvS5ylmoXfrP/view">View the safety document</a>
+          </article>
 
-    <footer>
-        <p>My Technical Writing Portfolio | 2026</p>
-    </footer>
+          <article class="project">
+            <h3>Persuasive Infographic</h3>
+            <p>A visual argument that uses the Toulmin model to connect a claim with supporting evidence.</p>
+            <a class="button" href="https://drive.google.com/file/d/1P8YzUiGr7LO7WrKh6SJxXCLD-r24BTHF/view">View the infographic</a>
+          </article>
 
+          <article class="project">
+            <h3>Know Your Rights Chatbot</h3>
+            <p>A project that explores how a chatbot can make information about legal rights easier to find and understand.</p>
+            <a class="button" href="https://drive.google.com/file/d/1xFwIQS_PdrtmGA4oU2R8ftzf6O2HUgOY/view">View the chatbot project</a>
+          </article>
+
+          <article class="project">
+            <h3>Usability Study</h3>
+            <p>Our team observed how people used the chatbot and recommended changes based on where users had trouble.</p>
+            <a class="button" href="https://drive.google.com/file/d/15j7s0sIqcOt5G5pyQ93eXtLqT0Vw7534/view">Read the usability study</a>
+          </article>
+
+          <article class="project">
+            <h3>Conference Oral Presentation</h3>
+            <p>Slides from my mock conference talk, designed around a main claim and supporting visuals.</p>
+            <a class="button" href="https://docs.google.com/presentation/d/1u_qvrtf_mYzKjMijKLYUwQNWesEdWASbgiUDyyQ9lS8/edit">View the presentation slides</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tinted" id="contact">
+      <div class="section-content">
+        <h2>Contact</h2>
+
+        <form id="contact-form">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" autocomplete="name" required>
+
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email"
+                 autocomplete="email" required>
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+
+          <button class="button" type="submit">Open email draft</button>
+          <p id="contact-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Abyssinia Ayalew · Layout inspired by
+    <a href="https://pitt-fuego.github.io/single-page-navigation/">Pitt Fuego</a>
+  </footer>
+
+  <script>
+    const portfolioEmail = "YOUR_EMAIL_HERE";
+    const contactForm = document.querySelector("#contact-form");
+    const contactStatus = document.querySelector("#contact-status");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!portfolioEmail.includes("@")) {
+        contactStatus.textContent = "A contact email has not been set up yet.";
+        contactStatus.hidden = false;
+        return;
+      }
+
+      const fields = new FormData(contactForm);
+      const subject = encodeURIComponent("Message from your portfolio");
+      const body = encodeURIComponent(
+        `Name: ${fields.get("name")}\n` +
+        `Email: ${fields.get("email")}\n\n` +
+        fields.get("message")
+      );
+
+      window.location.href = `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
